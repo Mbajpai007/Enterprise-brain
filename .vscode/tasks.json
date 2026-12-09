@@ -1,0 +1,85 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Enterprise Brain: Start All Services (Docker)",
+      "type": "shell",
+      "command": "docker compose up -d",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Enterprise Brain: Stop All Services",
+      "type": "shell",
+      "command": "docker compose down",
+      "problemMatcher": []
+    },
+    {
+      "label": "Enterprise Brain: View Logs",
+      "type": "shell",
+      "command": "docker compose logs -f",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Enterprise Brain: Ingest IBM HR Dataset",
+      "type": "shell",
+      "command": "docker exec -it enterprise_brain_backend python scripts/ingest_ibm_hr.py --limit 150 --sync-neo4j",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Enterprise Brain: Run Neo4j Sync",
+      "type": "shell",
+      "command": "docker exec -it enterprise_brain_backend python scripts/sync_neo4j.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Enterprise Brain: Seed Knowledge & Vector DB",
+      "type": "shell",
+      "command": "docker exec -it enterprise_brain_backend python scripts/seed_documents.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Enterprise Brain: Seed Proposal Calendar Scenario",
+      "type": "shell",
+      "command": "docker exec -it enterprise_brain_backend python scripts/seed_calendar.py",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    },
+    {
+      "label": "Enterprise Brain: Start Frontend (Local)",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "problemMatcher": [],
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "new"
+      }
+    }
+  ]
+}

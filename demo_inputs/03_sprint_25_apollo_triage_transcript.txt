@@ -1,0 +1,21 @@
+Meeting Transcript: Sprint 25 Project Apollo Triage & Coordinator Agent Review
+Date: December 1, 2026
+Project: Project Apollo
+Attendees: Manjari Bajpai (Lead AI Architect), Alex Rivera (Engineering Manager), Sarah Chen (Director of Product), Daniel Park (Graph Data Engineer), David Kim (Staff DevOps Engineer)
+
+[00:01] Sarah Chen: Welcome everyone. Our main agenda for Sprint 25 on Project Apollo is resolving the Neo4j batch ingestion lock timeout and validating our Autonomous Coordinator Agent before the live executive demo.
+
+[00:04] Daniel Park: I profiled the Neo4j synchronization worker yesterday. The single UNWIND transaction was holding write locks across thousands of employee and skill nodes simultaneously. By splitting Neo4j sync batches into 150-record slices with APOC batching, write latency dropped from 9.4 seconds down to 180 milliseconds with zero lock contention.
+
+[00:08] Alex Rivera: Confirmed — the hotfix branch passed all integration tests in staging. David has deployed the updated container build to our demo cluster.
+
+[00:11] Manjari Bajpai: Excellent work. Let's also verify how the Autonomous Coordinator Agent handles an urgent P0 Bug Fix when an engineer has a protected Deep Work focus block on Project Apollo.
+
+[00:14] Sarah Chen: According to HR Policy HR-POL-2026-08, protected Deep Work blocks cannot be overridden by routine P2 or P3 status meetings. However, when a P0 Critical emergency fix arrives, the Coordinator Agent queries the Neo4j Knowledge Graph to verify Project Apollo's tier-1 ACTIVE status, drafts a negotiation message to the organizer, and proposes shifting the conflicting slot to tomorrow while preserving auditability in PostgreSQL.
+
+[00:18] David Kim: One more note on RAG readiness: every newly uploaded Markdown, text, or Word document from the Knowledge Base UI is chunked and vectorized immediately, so Pre-Meeting RAG Intelligence pulls fresh Sprint 25 notes automatically into the Daily Briefing.
+
+[00:21] Manjari Bajpai: Action items confirmed:
+1. Daniel Park to monitor Neo4j sync throughput during live CSV uploads.
+2. Alex Rivera to validate Coordinator Agent conflict rescheduling and audit logs.
+3. Sarah Chen to prepare the live executive walkthrough without pre-seeded data.
