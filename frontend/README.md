@@ -1,32 +1,45 @@
-# React + TypeScript + Vite
+# Enterprise Brain — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Web client for **Enterprise Brain**, built with **React 19**, **TypeScript**, **Vite 8**, **D3.js**, and **Lucide React**.
 
-Currently, two official plugins are available:
+For full-stack architecture, database setup, and Docker instructions, see the root [README.md](../README.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features & Views
 
-## React Compiler
+- **Skill & Org Graph (`GraphView`)** — Interactive D3.js force-directed visualization of employees, departments, skills, and projects backed by Neo4j.
+- **Knowledge & RAG (`KnowledgeBaseView`)** — Document repository, file upload/ingestion, and semantic RAG search.
+- **Coordinator Agent (`CoordinatorAgentView`)** — Calendar timeline, Deep Work focus block conflict resolution, and pre-meeting briefings.
+- **Talent Finder (`TalentFinder`)** — Skill-based employee discovery with direct navigation into the knowledge graph.
+- **Directories (`EmployeeDirectory`, `ProjectsView`, `DepartmentsView`)** — Browse and manage employees, projects, and departments.
+- **Omni-Agent Chat (`FloatingChatWidget`)** — Floating AI assistant available across all tabs with role-aware RBAC responses.
+- **Persona Switcher (`LoginModal`)** — Quick login for Admin, Manager, and Employee demo personas.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Prerequisites
 
-## Expanding the Oxlint configuration
+- **Node.js 20+** and **npm**
+- Running **Enterprise Brain Backend** API (default: `http://localhost:8001`)
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Install & Run Locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+The app starts at **http://localhost:3000**.
+
+By default, Vite proxies `/api` requests to `http://localhost:8001` (see `vite.config.ts`). To target a different backend URL, set `BACKEND_URL`:
+
+```bash
+BACKEND_URL=http://localhost:8001 npm run dev
+```
+
+## Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start Vite development server on port `3000` |
+| `npm run build` | Run TypeScript type-checking (`tsc -b`) and build production bundle to `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Lint source files with Oxlint |
