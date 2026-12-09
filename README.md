@@ -11,10 +11,10 @@
   - **Neo4j 5.13 (with APOC)** — Dynamic organizational and skill knowledge graph modeling `REPORTS_TO`, `BELONGS_TO`, `MANAGED_BY`, `HAS_SKILL`, and `ASSIGNED_TO` relationships for multi-hop talent discovery.
   - **ChromaDB (with Persistent JSON fallback)** — Dense vector store indexing chunked ADRs, meeting transcripts, PRDs, and HR policies for cosine-similarity Retrieval-Augmented Generation (RAG).
 - **Interactive Skill & Org Graph** — Force-directed D3.js graph visualization to explore reporting hierarchies, teams, projects, and skill clusters.
-- **Knowledge Base & RAG Pipeline** — Upload/ingest documents, perform hierarchical semantic chunking and embeddings (OpenAI, Google Gemini, or deterministic offline local embeddings), and run metadata-filtered semantic Q&A.
-- **Autonomous Coordinator Agent** — Detects calendar conflicts with protected **Deep Work** focus blocks, evaluates organizational and project priority via Neo4j, drafts reschedule proposals, and compiles morning briefings with pre-meeting RAG context.
-- **Omni-Agent Floating Chat & RBAC Guardrails** — Context-aware assistant across all views backed by RBAC privacy enforcement (`SEC-STD-409`) that prevents unauthorized roles from accessing sensitive compensation, performance, or HR records while logging security audit events.
-- **Talent Finder & Directories** — Search employees by skills/proficiency, browse employee, project, and department directories, and jump straight into graph focus mode.
+- **Knowledge Base & RAG Pipeline** - Upload/ingest documents, perform hierarchical semantic chunking and embeddings (OpenAI, Google Gemini, or deterministic offline local embeddings), and run metadata-filtered semantic Q&A.
+- **Autonomous Coordinator Agent** - Detects calendar conflicts with protected **Deep Work** focus blocks, evaluates organizational and project priority via Neo4j, drafts reschedule proposals, and compiles morning briefings with pre-meeting RAG context.
+- **Omni-Agent Floating Chat & RBAC Guardrails** - Context-aware assistant across all views backed by RBAC privacy enforcement (`SEC-STD-409`) that prevents unauthorized roles from accessing sensitive compensation, performance, or HR records while logging security audit events.
+- **Talent Finder & Directories** - Search employees by skills/proficiency, browse employee, project, and department directories, and jump straight into graph focus mode.
 
 ---
 
